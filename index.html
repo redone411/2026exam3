@@ -469,9 +469,7 @@ function judgeText(){
     view.querySelectorAll('.opt').forEach((b, j) => { if (want.has(j)) b.classList.add('ok'); else if (cur.pick.has(j)) b.classList.add('bad'); });
     feedback(ok, ok ? '' : '정답: ' + q.ans.map(i => CIRC[i]).join(', '));
   } else if (T === 'memory'){
-    let v = $('#ta').value;
-    if (q.lead && norm(v).startsWith(norm(q.lead))) v = v.trim().split(/\s+/).slice(q.lead.split(/\s+/).length).join(' ');
-    const r = similarity(v, memCont(q)), ok = r >= 0.97;
+    const v = $('#ta').value, r = q.lead ? Math.max(similarity(v, memCont(q)), similarity(v, q.ans)) : similarity(v, q.ans), ok = r >= 0.97;
     feedback(ok, esc(q.ans), v.trim() ? '<div class="small">내가 쓴 말씀과 ' + Math.round(r * 100) + '% 같아요.</div>' : '', true);
   } else if (T === 'order'){
     if (cur.seq.length < q.items.length){ $('#fb').innerHTML = '<div class="hint">' + q.items.length + '개를 모두 골라 주세요.</div>'; return; }
